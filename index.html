@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>100 причин, почему Камила любит Рината</title>
+  <style>
+    :root{
+      --bg:#fff0f3;
+      --card:#ffffff;
+      --accent:#ff6b81;
+      --accent2:#ffcad4;
+      --text:#2b2b2b;
+      --muted:#6b6b6b;
+    }
+    *{box-sizing:border-box}
+    body{font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:linear-gradient(180deg,var(--bg),#fff); color:var(--text); text-align:center;}
+    header{padding:36px 20px;}
+    h1{margin:0; font-size:32px; color:var(--accent)}
+    p.lead{margin:8px 0 0; color:var(--muted)}
+    .card{background:var(--card); border-radius:16px; padding:30px; box-shadow:0 8px 24px rgba(20,20,30,0.08); max-width:700px; margin:40px auto;}
+    button{border:0; background:var(--accent); color:white; padding:14px 26px; border-radius:12px; cursor:pointer; font-weight:600; font-size:18px; transition:0.2s;}
+    button:hover{transform:scale(1.05); background:var(--accent2); color:var(--text)}
+    .reason-box{margin-top:20px; font-size:22px; font-weight:500; background:var(--accent2); border-radius:14px; padding:20px; min-height:80px; display:flex; align-items:center; justify-content:center;}
+    .hearts{position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden;}
+    .heart{position:absolute; color:var(--accent); font-size:24px; animation:float 4s ease-in infinite;}
+    @keyframes float{0%{transform:translateY(100vh) scale(0.8); opacity:0.7;}100%{transform:translateY(-10vh) scale(1.4); opacity:0;}}
+    footer{margin-top:30px; color:var(--muted); font-size:14px;}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>100 причин, почему Камила любит Рината 💖</h1>
+    <p class="lead">Нажми на кнопку жанм!💖</p>
+  </header>
+
+  <div class="card">
+    <button id="showReason">Показать причину 💌</button>
+    <div class="reason-box" id="reasonBox">Нажми на кнопку, чтобы узнать причину 💕</div>
+  </div>
+
+  <footer>Сделано с любовью — для Рината ❤️</footer>
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const reasons = [
+      'За его искреннюю улыбку.',
+      'За поддержку в трудные моменты.',
+      'За чувство юмора, которое спасает день.',
+      'За то, как он смотрит в глаза — с любовью.',
+      'За теплые объятия, в которых спокойно.',
+      'За его заботу даже в мелочах.',
+      'За смелость быть собой.',
+      'За его доброту.',
+      'За то, что он делает каждый день особенным.',
+      'За умение вылечить присутствие.',
+      'За искренний смех и шутки.',
+      'За его танцы в тиктоке.',
+      'За поддержку во всем.',
+      'За умение слушать и понимать.',
+      'За поцелуи эээээээээ.',
+      'За то, что он делает счастливой просто своим присутствием.',
+      'За теплые слова, сказанные шёпотом.',
+      'За прогулки на аэропорту',
+      'За наклеечки.',
+      'За умение рассмешить даже в грустный день.',
+      'За то, что он всегда рядом, когда нужен.',
+      'За заботу и внимание.',
+      'За то, как он обнимает во сне.',
+      'За смешные видео в тт.',
+      'За нежные прикосновения.',
+      'За то, что он умеет делать комплименты искренне.',
+      'За его голос, который хочется слушать.',
+      'За способность понять без слов.',
+      'За добрые глаза.',
+      'За любовь, которая растёт каждый день.',
+      'За его храбрость и верность.',
+      'За совместные прогулки под дождём.',
+      'За его нежность и внимание.',
+      'За вкусные ужины вместе.',
+      'За чувство юмора.',
+      'За то, что он делает всё ради меня.',
+      'За умение радоваться мелочам.',
+      'За то, что он умеет прощать.',
+      'За искреннюю заботу.',
+      'За его настойчивость и силу духа.',
+      'За то, что он просто мой Ринат 💞',
+    ];
+
+    const box = document.getElementById('reasonBox');
+    const btn = document.getElementById('showReason');
+    const heartsContainer = document.getElementById('hearts');
+
+    btn.addEventListener('click', ()=>{
+      const random = reasons[Math.floor(Math.random()*reasons.length)];
+      box.textContent = random;
+      createHeart();
+    });
+
+    function createHeart(){
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.textContent = '❤';
+      heart.style.left = Math.random()*100 + 'vw';
+      heart.style.animationDuration = (2 + Math.random()*3) + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(()=>heart.remove(),4000);
+    }
+  </script>
+</body>
+</html>
